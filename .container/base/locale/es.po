@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: b19-go\n"
 "Report-Msgid-Bugs-To: https://github.com/damian-buho/b19-go/issues\n"
-"POT-Creation-Date: 2026-10-30 22:12+0000\n"
+"POT-Creation-Date: 2026-11-29 23:51+0000\n"
 "PO-Revision-Date: 2026-02-18 00:00+0000\n"
 "Last-Translator: b19 team\n"
 "Language-Team: Spanish\n"
@@ -73,6 +73,7 @@ msgid "Remove"
 msgstr "Eliminar"
 
 #: .container/base/build.d/base/post/300-install-go.sh:12
+#: .container/base/build.d/base/post/300-install-mold.sh:14
 msgid "Extract %s"
 msgstr "Extraer %s"
 
@@ -83,6 +84,19 @@ msgstr "Quitar el disparador del escáner de vulnerabilidades: %s"
 #: .container/base/build.d/base/post/300-install-go.sh:26
 msgid "Turn off telemetry"
 msgstr "Desactivar telemetría"
+
+#: .container/base/build.d/base/post/300-install-mold.sh:24
+msgid "B19_BUILD_DISABLE_MOLD=%s, keeping the system linker"
+msgstr "B19_BUILD_DISABLE_MOLD=%s, se mantiene el enlazador del sistema"
+
+#: .container/base/build.d/base/post/300-install-mold.sh:28
+#: .container/base/build.d/base/post/300-install-mold.sh:31
+msgid "Link mold as %s"
+msgstr "Enlazar mold como %s"
+
+#: .container/base/build.d/base/post/300-install-mold.sh:35
+msgid "LD says: %s"
+msgstr "LD dice: %s"
 
 #: .container/user/test.d/1300-compile-test.sh:26
 msgid "go-%s compile test passed"

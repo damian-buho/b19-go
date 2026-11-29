@@ -31,3 +31,30 @@ $(FETCH_PATH)/.go.1.27.4.riscv64.stamp: .container/base/deps/go/url.deps .contai
 
 PREREQUISITES += .container/base/deps/go/riscv64.hash.deps
 
+$(FETCH_PATH)/.mold.3.0.0.amd64.stamp: .container/base/deps/mold/amd64.url.deps .container/base/deps/mold/version.deps
+	M6E_DEPS_STAGE=base TARGETARCH=amd64 .makefile/container/scripts/fetch.sh mold
+	touch $@
+
+.container/base/deps/mold/amd64.hash.deps: $(FETCH_PATH)/.mold.3.0.0.amd64.stamp
+	M6E_DEPS_STAGE=base TARGETARCH=amd64 .makefile/container/scripts/update-hash.sh mold
+
+PREREQUISITES += .container/base/deps/mold/amd64.hash.deps
+
+$(FETCH_PATH)/.mold.3.0.0.arm64.stamp: .container/base/deps/mold/arm64.url.deps .container/base/deps/mold/version.deps
+	M6E_DEPS_STAGE=base TARGETARCH=arm64 .makefile/container/scripts/fetch.sh mold
+	touch $@
+
+.container/base/deps/mold/arm64.hash.deps: $(FETCH_PATH)/.mold.3.0.0.arm64.stamp
+	M6E_DEPS_STAGE=base TARGETARCH=arm64 .makefile/container/scripts/update-hash.sh mold
+
+PREREQUISITES += .container/base/deps/mold/arm64.hash.deps
+
+$(FETCH_PATH)/.mold.3.0.0.riscv64.stamp: .container/base/deps/mold/riscv64.url.deps .container/base/deps/mold/version.deps
+	M6E_DEPS_STAGE=base TARGETARCH=riscv64 .makefile/container/scripts/fetch.sh mold
+	touch $@
+
+.container/base/deps/mold/riscv64.hash.deps: $(FETCH_PATH)/.mold.3.0.0.riscv64.stamp
+	M6E_DEPS_STAGE=base TARGETARCH=riscv64 .makefile/container/scripts/update-hash.sh mold
+
+PREREQUISITES += .container/base/deps/mold/riscv64.hash.deps
+

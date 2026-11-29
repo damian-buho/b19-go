@@ -4,9 +4,9 @@
 # SPDX-License-Identifier: MIT
 msgid ""
 msgstr ""
-"Project-Id-Version: go 0.10.2-4-gb5d35f5\n"
+"Project-Id-Version: go 0.10.9-5-g457c781\n"
 "Report-Msgid-Bugs-To: https://github.com/damian-buho/b19-go/issues\n"
-"POT-Creation-Date: 2026-10-30 22:12+0000\n"
+"POT-Creation-Date: 2026-11-29 23:51+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -72,6 +72,7 @@ msgid "Remove"
 msgstr ""
 
 #: .container/base/build.d/base/post/300-install-go.sh:12
+#: .container/base/build.d/base/post/300-install-mold.sh:14
 msgid "Extract %s"
 msgstr ""
 
@@ -81,6 +82,19 @@ msgstr ""
 
 #: .container/base/build.d/base/post/300-install-go.sh:26
 msgid "Turn off telemetry"
+msgstr ""
+
+#: .container/base/build.d/base/post/300-install-mold.sh:24
+msgid "B19_BUILD_DISABLE_MOLD=%s, keeping the system linker"
+msgstr ""
+
+#: .container/base/build.d/base/post/300-install-mold.sh:28
+#: .container/base/build.d/base/post/300-install-mold.sh:31
+msgid "Link mold as %s"
+msgstr ""
+
+#: .container/base/build.d/base/post/300-install-mold.sh:35
+msgid "LD says: %s"
 msgstr ""
 
 #: .container/user/test.d/1300-compile-test.sh:26

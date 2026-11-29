@@ -17,6 +17,7 @@ Go toolchain image. Used as builder for many o9s/f5m projects and d9t/go-tools.
 - No series axis (single image)
 - Platforms: amd64, arm64, **riscv64** (only b19 project with riscv64)
 - Pinned version: check `.container/base/deps/go/version.deps`
+- `mold` linked as `/usr/bin/ld` from a pinned release (`deps/mold/`, `base/post/300-install-mold.sh`); any non-empty `B19_BUILD_DISABLE_MOLD` keeps the system linker
 
 ## ENV
 
