@@ -58,8 +58,8 @@ COPY --chown=${B19_UID}:${B19_GID} .container/user/test.d/    /test.d/
 ARG M6E_VERSION
 RUN --mount=type=bind,from=fetch,source=.,target=/fetch                                             \
     --mount=type=cache,target=${B19_DOWNLOAD_PATH},sharing=shared,uid=${B19_UID},gid=${B19_GID}     \
-    --mount=type=cache,target=${GOCACHE},sharing=locked,uid=${B19_UID},gid=${B19_GID}               \
-    --mount=type=cache,target=${GOMODCACHE},sharing=locked,uid=${B19_UID},gid=${B19_GID}            \
+    --mount=type=cache,id=gocache-uid,target=${GOCACHE},sharing=locked,uid=${B19_UID},gid=${B19_GID} \
+    --mount=type=cache,id=gomodcache-uid,target=${GOMODCACHE},sharing=locked,uid=${B19_UID},gid=${B19_GID} \
     --mount=type=tmpfs,target=${B19_TEMP_PATH}                                                      \
     build-stage user
 
