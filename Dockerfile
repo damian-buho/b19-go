@@ -28,9 +28,9 @@ ENV B19_GO_CROSS_ARCHES="amd64 arm64 riscv64"     \
     GOAMD64=v3                                    \
     GOARM64=v8.1,lse,crypto                       \
     GOBIN=/usr/local/bin                          \
-    GOCACHE=${XDG_CACHE_HOME}/go/build            \
+    GOCACHE=${XDG_CACHE_HOME}/go-build            \
     GORISCV64=rva20u64                            \
-    GOMODCACHE=${XDG_CACHE_HOME}/go/download      \
+    GOMODCACHE=${HOME}/go/pkg/mod                 \
     GOTOOLCHAIN=local
 
 USER 0

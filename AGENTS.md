@@ -27,7 +27,7 @@ Go toolchain image. Used as builder for many o9s/f5m projects and d9t/go-tools.
 - `GOARM64=v8.1,lse,crypto`
 - `GORISCV64=rva20u64`
 - `GOBIN="/usr/local/bin"` (binaries go to system path)
-- `GOCACHE=${XDG_CACHE_HOME}/build`, `GOMODCACHE=${XDG_CACHE_HOME}/download`
+- `GOCACHE=${XDG_CACHE_HOME}/go-build`, `GOMODCACHE=${HOME}/go/pkg/mod` — Go’s own defaults, spelled out so consumer Dockerfiles can name them in cache mounts; m6e binds the host’s `GOCACHE` and `GOMODCACHE` (Go’s default chain when unset) onto them, so host-run and container-run Go share one cache
 - `B19_GO_CROSS_ARCHES="amd64 arm64 riscv64"` (cross-build target list; overridable per-consumer)
 
 ## Dep files
