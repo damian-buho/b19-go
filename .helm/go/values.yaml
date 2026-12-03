@@ -10,7 +10,7 @@ projectfile:
   component: go
   image:
     repository: ghcr.io/damian-buho/b19/go
-    tag: 0.11.0
+    tag: 0.12.0
     digest: ""
   shape: singleton
   size: small
