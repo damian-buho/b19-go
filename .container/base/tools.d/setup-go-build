@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Damián Búho <damian.buho@proton.me>
+#
+# SPDX-License-Identifier: MIT
+
+  # shellcheck source=/dev/null
+  . b19-i18n
+
+  if [[ " ${GOFLAGS:-} " == *" -p="* ]]; then
+    b19-log info "GO" "$(_p "GOFLAGS already sets compile jobs, kept: %s" "${GOFLAGS}")"
+  else
+    # shellcheck source=/dev/null
+    . detect-cpu-count
+    # shellcheck source=/dev/null
+    . detect-memory
+    # One compile per B19_BUILD_JOB_MEMORY_KB of the memory cap, never more than the CPUs, at least one.
+    _sgb_job_kb="${B19_BUILD_JOB_MEMORY_KB:-3145728}"
+    _sgb_jobs=$(( MEMTOTAL_KB / _sgb_job_kb ))
+    _sgb_level=warn
+    if (( _sgb_jobs >= NUMPROCS )); then
+      _sgb_jobs="${NUMPROCS}"
+      _sgb_level=info
+    fi
+    (( _sgb_jobs >= 1 )) || _sgb_jobs=1
+    GOFLAGS="${GOFLAGS:+${GOFLAGS} }-p=${_sgb_jobs}"
+    export GOFLAGS
+    b19-log "${_sgb_level}" "GO" "$(_p "Compile jobs: %s (%s CPUs, %s KB memory, %s KB per job)" "${_sgb_jobs}" "${NUMPROCS}" "${MEMTOTAL_KB}" "${_sgb_job_kb}")"
+    unset _sgb_job_kb _sgb_jobs _sgb_level
+  fi
