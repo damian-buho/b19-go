@@ -13,7 +13,7 @@ projectfile:
     # primary ref of org.projectfile.sinks
     repository: ghcr.io/damian-buho/b19/go
     # identity.version
-    tag: 0.14.2
+    tag: 0.14.3
     digest: ""
   # implicit unit
   shape: singleton
